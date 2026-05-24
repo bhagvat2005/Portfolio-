@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bhagavat Solanke | Portfolio</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+scroll-behavior:smooth;
+}
+
+/* ================= ANIMATED BACKGROUND ================= */
+
+body{
+color:white;
+min-height:100vh;
+background: linear-gradient(-45deg,#1F252E,#18202a,#203a43,#2c5364);
+background-size:400% 400%;
+animation:gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ================= HEADER ================= */
+
+/* NAVBAR */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:80px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 8%;
+background:transparent;
+z-index:1000;
+}
+
+/* BODY SPACE FOR FIXED NAVBAR */
+
+body{
+margin:0;
+padding-top:80px;
+}
+
+/* LOGO */
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:#00E8F8;
+}
+
+/* NAV LINKS */
+
+nav{
+display:flex;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:16px;
+font-weight:500;
+transition:0.3s;
+}
+
+/* HOVER EFFECT */
+
+nav a:hover{
+color:#00E8F8;
+}
+
+/* MOBILE MENU ICON */
+
+.menu{
+display:none;
+font-size:28px;
+cursor:pointer;
+color:white;
+}
+
+/* ================= HOME SECTION ================= */
+
+.home{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:120px 8%;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.home-text{
+flex:1;
+min-width:280px;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.home-text.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.home-text h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+.home-text span{
+color:#00E8F8;
+}
+
+.home-text p{
+font-size:18px;
+color:#ddd;
+margin-bottom:25px;
+}
+
+/* ================= SOCIAL ================= */
+
+.social{
+display:flex;
+gap:20px;
+}
+
+.social a{
+color:#00E8F8;
+font-size:22px;
+transition:0.3s;
+}
+
+.social a:hover{
+transform:scale(1.2);
+color:white;
+}
+
+/* ================= PROFILE IMAGE ================= */
+
+.home-img{
+flex:1;
+display:flex;
+justify-content:center;
+min-width:280px;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.home-img.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.home-img img{
+width:420px;
+border-radius:15px;
+box-shadow:0 0 25px rgba(0,232,248,0.6);
+transition:0.4s;
+}
+
+.home-img img:hover{
+transform:scale(1.05);
+}
+
+/* ================= PROJECT SLIDER ================= */
+
+.home-projects{
+padding:20px 8%;
+text-align:center;
+}
+
+.section-title{
+font-size:32px;
+margin-bottom:40px;
+}
+
+.slider{
+overflow:hidden;
+position:relative;
+}
+
+.project-track{
+display:flex;
+gap:30px;
+width:max-content;
+animation:scrollProjects 18s linear infinite;
+}
+
+/* Pause animation on hover */
+
+.slider:hover .project-track{
+animation-play-state:paused;
+}
+
+.project-card{
+min-width:260px;
+background:#2a313c;
+border-radius:15px;
+padding:20px;
+text-align:center;
+transition:0.3s;
+}
+
+.project-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 20px rgba(0,0,0,0.5);
+}
+
+.project-card img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+@keyframes scrollProjects{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+.menu{
+display:block;
+}
+
+nav{
+position:absolute;
+top:70px;
+right:0;
+background:#1F252E;
+flex-direction:column;
+width:200px;
+padding:20px;
+display:none;
+}
+
+nav.active{
+display:flex;
+}
+
+.home{
+flex-direction:column-reverse;
+text-align:center;
+}
+
+.home-text h1{
+font-size:34px;
+}
+
+.home-img img{
+width:260px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Bhagavat Solanke</div>
+
+<div class="menu" onclick="toggleMenu()">
+<i class="bi bi-list"></i>
+</div>
+
+<nav id="nav">
+<a href="index.html">Home</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="home">
+
+<div class="home-text">
+
+<h1>Hi, I'm <span>Bhagavat Solanke</span></h1>
+
+<p>
+Electronics Engineering Student passionate about Embedded Systems, Robotics and IoT development.
+</p>
+
+<div class="social">
+<a href="#"><i class="bi bi-github"></i></a>
+<a href="#"><i class="bi bi-instagram"></i></a>
+<a href="#"><i class="bi bi-linkedin"></i></a>
+<a href="#"><i class="bi bi-facebook"></i></a>
+</div>
+
+</div>
+
+<div class="home-img">
+<img src="images/bs.jpg">
+</div>
+
+</section>
+
+<!-- ================= PROJECTS ================= -->
+
+<section class="home-projects">
+
+<h2 class="section-title">My Projects</h2>
+
+<div class="slider">
+
+<div class="project-track">
+
+<div class="project-card">
+<img src="images/line_Follower_front.jpg">
+<h3>Line Following Robot</h3>
+</div>
+
+<div class="project-card">
+<img src="images/project1-cover1.jpg">
+<h3>Smart IoT System</h3>
+</div>
+
+<div class="project-card">
+<img src="images/project1-cover2.jpg">
+<h3>Home Automation</h3>
+</div>
+
+<!-- duplicate cards for infinite loop -->
+
+<div class="project-card">
+<img src="images/line_Follower_front.jpg">
+<h3>Line Following Robot</h3>
+</div>
+
+<div class="project-card">
+<img src="images/project1-cover1.jpg">
+<h3>Smart IoT System</h3>
+</div>
+
+<div class="project-card">
+<img src="images/project1-cover2.jpg">
+<h3>Home Automation</h3>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("active");
+}
+
+/* SCROLL REVEAL */
+
+function reveal(){
+
+let elements=document.querySelectorAll(".home-text,.home-img");
+
+elements.forEach(el=>{
+
+let windowHeight=window.innerHeight;
+let elementTop=el.getBoundingClientRect().top;
+
+if(elementTop < windowHeight-100){
+el.classList.add("show");
+}
+
+});
+
+}
+
+window.addEventListener("scroll",reveal);
+window.addEventListener("load",reveal);
+
+</script>
+
+</body>
+</html>

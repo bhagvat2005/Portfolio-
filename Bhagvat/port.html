@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <title>Bhagavat Solanke's Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #1F252E;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 1.7rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: transparent;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .logo a {
+      color: #00E8F8;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s, background-color 0.3s;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: #1F252E;
+      background-color: #00E8F8;
+      border-radius: 5px;
+    }
+
+    section {
+      padding: 2rem 8.5rem;
+      text-align: center;
+      margin-top: 6rem;
+    }
+
+    .main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .main h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      animation: textAnimation 2s ease-in-out;
+    }
+
+    .main p {
+      margin-top: 1rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social a {
+      color: #00E8F8;
+      font-size: 1.2rem;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .social a:hover {
+      color: #1F252E;
+      background-color: #00E8F8;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transform: scale(1.2);
+      box-shadow: 0 0 15px #00E8F8;
+    }
+
+    .images {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      max-width: 300px;
+    }
+
+    .images img {
+    width: 300px;           /* or your preferred size */
+    height: 300px;
+    transition: transform 0.5s ease-in-out;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #00E8F8; 
+    }
+
+
+    .images:hover img {
+    transform: scale(1.2);  /* Zooms to 120% on hover */
+    }
+
+
+    #skills,
+    #projects,
+    #contact {
+      display: none;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .project-card,
+    .skill-card {
+      display: inline-block;
+      width: 250px;
+      margin: 1rem;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+      background-color: #34495e;
+    }
+
+    .project-card:hover,
+    .skill-card:hover {
+      transform: scale(1.05);
+    }
+
+    .project-card img,
+    .skill-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .project-card .title,
+    .skill-card .title {
+      padding: 1rem;
+      background-color: #2c3e50;
+      color: #fff;
+      text-align: center;
+    }
+
+    .project-detail {
+      display: none;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 5px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 999;
+      overflow-y: scroll;
+    }
+
+    .project-detail.active {
+      display: block;
+    }
+
+    .project-detail .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      color: #fff;
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .project-detail .close-btn:hover {
+      color: #00E8F8;
+    }
+
+    .project-detail h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-detail p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .skill-card .description {
+      padding: 1rem;
+      background-color: #2c3e50;
+      color: #fff;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes textAnimation {
+      0% {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="#">Bhagavat Solanke</a>
+    </div>
+    <nav>
+      <a href="#" class="active" onclick="showContent('about')">Home</a>
+      <a href="javascript:void(0)" onclick="showContent('skills')">Skills</a>
+      <a href="javascript:void(0)" onclick="showContent('projects')">Projects</a>
+      <a href="javascript:void(0)" onclick="showContent('contact')">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <div class="main">
+      <div class="detail">
+        <h1><span>Hi, I'm</span> <span style="color:#00E8F8;">Bhagavat Solanke</span></h1>
+        <p>Electronics Engineering Student with a passion for embedded systems, IoT, and circuit design.</p>
+        <div class="social">
+          <a href="#"><i class="bi bi-github"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+      <div class="images">
+        <img src="images/bs.jpg" alt="Bhagavat Solanke">
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-card">
+      <div class="title">C Programming</div>
+      <div class="description">Experienced in C programming for embedded systems and microcontrollers.</div>
+    </div>
+    <div class="skill-card">
+      <div class="title">Arduino</div>
+      <div class="description">Working knowledge of Arduino for creating various electronic projects.</div>
+    </div>
+    <div class="skill-card">
+      <div class="title">IoT Development</div>
+      <div class="description">Building IoT-based projects using sensors, microcontrollers, and communication protocols.</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card" onclick="showProjectDetail(1)">
+      <img src="images/line_Follower_front.jpg" alt="Project 1">
+      <div class="title">Line Following Robot</div>
+    </div>
+    <div class="project-card" onclick="showProjectDetail(2)">
+      <img src="project2-cover.jpg" alt="Project 2">
+      <div class="title">Project 2</div>
+    </div>
+    <div class="project-card" onclick="showProjectDetail(3)">
+      <img src="project3-cover.jpg" alt="Project 3">
+      <div class="title">Project 3</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: bhagavatsolanke1315@gmail.com</p>
+    <p>Phone: +91 8421984613</p>
+  </section>
+
+    <!-- Only project-detail-1 updated -->
+    <div id="project-detail-1" class="project-detail">
+        <button class="close-btn" onclick="closeProjectDetail()">×</button>
+
+        <h3>Line Following Robot with PID Control</h3>
+
+        <h4>🎯 Objective</h4>
+        <p>Build an autonomous robot that reliably follows a marked line on varying track layouts by continuously minimizing positional error through PID control.</p>
+
+        <h4>🛠️ Technologies & Components</h4>
+        <ul>
+            <li><strong>Microcontroller:</strong> Arduino UNO</li>
+            <li><strong>Sensors:</strong> 5× IR reflective sensors (digital output)</li>
+            <li><strong>Motor Driver:</strong> L298N (or DRV8833) controlling 2 DC motors</li>
+            <li><strong>Power:</strong> 7.4 V Li-ion battery pack</li>
+            <li><strong>Chassis:</strong> Two-wheel drive base + swivel caster</li>
+            <li><strong>Software:</strong> Arduino IDE with custom C/C++ PID library</li>
+        </ul>
+
+        <h4>✨ Key Features</h4>
+        <ul>
+            <li>Weighted Error Mapping: composite error from all IR sensors</li>
+            <li>Dynamic Speed Control: PID adjusts PWM for turns vs. straights</li>
+            <li>Search & Recovery: predefined turn-in-place if path is lost</li>
+            <li>Track-Agnostic Tuning: handles both tight curves and long straights</li>
+        </ul>
+
+        <h4>🧩 Challenges & Learning</h4>
+        <ul>
+            <li>Sensor Noise Filtering: implemented moving-average smoothing</li>
+            <li>PID Parameter Tuning: iterative testing to balance responsiveness</li>
+            <li>Arena Design Impact: learned how surface reflectivity affects control</li>
+        </ul>
+
+        <h4>📈 Results & Takeaways</h4>
+        <p>• Achieved >95% path-tracking accuracy on complex tracks, reducing deviation by 40% over non-PID logic.<br>• Gained hands-on expertise in closed-loop control, embedded C, and real-time sensing.<br>• Successfully demonstrated at our college robotics showcase.</p>
+
+    <!-- Three-image layout with fixed sizes -->
+<div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+  <!-- Left column: Two stacked images -->
+  <div style="display: flex; flex-direction: column; gap: 1rem; width: 50%;">
+    <img src="images/line_Follower_front.jpg"
+         alt="Line Follower View 1"
+         style="width: 50%; height: 300px; border-radius: 8px; object-fit: cover; margin-left: 20rem;">
+    
+    <img src="images/project1-cover1.jpg"
+         alt="Line Follower View 2"
+         style="width: 50%; height: 400px; border-radius: 8px; object-fit: cover; margin-left: 20rem;">
+  </div>
+
+  <!-- Right column: One large image -->
+  <div style="width: 60%;">
+    <img src="images/project1-cover2.jpg"
+         alt="Line Follower View 3"
+         style="width: 70%; height: 720px; border-radius: 8px; object-fit: cover; margin-right: 30rem;">
+  </div>
+</div>
+
+
+
+  <div id="project-detail-2" class="project-detail">
+    <button class="close-btn" onclick="closeProjectDetail()">×</button>
+    <h3>Project 2 Details</h3>
+    <p>Detailed description of Project 2.</p>
+  </div>
+  <div id="project-detail-3" class="project-detail">
+    <button class="close-btn" onclick="closeProjectDetail()">×</button>
+    <h3>Project 3 Details</h3>
+    <p>Detailed description of Project 3.</p>
+  </div>
+
+  <script>
+    function showContent(section) {
+      document.getElementById('about').style.display = 'none';
+      document.getElementById('skills').style.display = 'none';
+      document.getElementById('projects').style.display = 'none';
+      document.getElementById('contact').style.display = 'none';
+      document.getElementById(section).style.display = 'block';
+
+      let tabs = document.querySelectorAll('nav a');
+      tabs.forEach(tab => {
+        tab.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function showProjectDetail(projectId) {
+      let details = document.querySelectorAll('.project-detail');
+      details.forEach(detail => {
+        detail.classList.remove('active');
+      });
+      document.getElementById('project-detail-' + projectId).classList.add('active');
+    }
+
+    function closeProjectDetail() {
+      let details = document.querySelectorAll('.project-detail');
+      details.forEach(detail => {
+        detail.classList.remove('active');
+      });
+    }
+
+    // Initialize home section
+    showContent('about');
+  </script>
+</body>
+</html>

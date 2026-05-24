@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skills | Bhagavat Solanke</title>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#1F252E;
+color:white;
+}
+
+/* ================= HEADER ================= */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+position:relative;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:#00E8F8;
+}
+
+/* NAVIGATION */
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+nav a:hover{
+color:#00E8F8;
+}
+
+/* ================= HAMBURGER ================= */
+
+.menu{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+/* ================= PAGE TITLE ================= */
+
+.title{
+text-align:center;
+font-size:36px;
+margin-top:40px;
+}
+
+/* ================= SKILLS GRID ================= */
+
+.skills{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+padding:60px 8%;
+}
+
+/* ================= SKILL CARD ================= */
+
+.skill-card{
+background:#2a313c;
+padding:30px;
+border-radius:15px;
+text-align:center;
+transition:0.4s;
+}
+
+.skill-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.skill-card i{
+font-size:40px;
+color:#00E8F8;
+margin-bottom:15px;
+}
+
+.skill-card h3{
+margin-bottom:10px;
+}
+
+.skill-card p{
+font-size:14px;
+color:#bbb;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+/* SHOW HAMBURGER */
+
+.menu{
+display:block;
+}
+
+/* MOBILE NAVIGATION */
+
+nav{
+position:absolute;
+top:70px;
+right:0;
+background:#1F252E;
+flex-direction:column;
+width:200px;
+padding:20px;
+display:none;
+}
+
+nav.active{
+display:flex;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">Bhagavat Solanke</div>
+
+<!-- HAMBURGER ICON -->
+
+<div class="menu" onclick="toggleMenu()">
+<i class="bi bi-list"></i>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav id="nav">
+
+<a href="index.html">Home</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+
+</header>
+
+<!-- ================= PAGE TITLE ================= -->
+
+<h1 class="title">My Skills</h1>
+
+<!-- ================= SKILLS SECTION ================= -->
+
+<section class="skills">
+
+<div class="skill-card">
+<i class="bi bi-cpu"></i>
+<h3>Embedded Systems</h3>
+<p>Designing embedded solutions using microcontrollers and sensors.</p>
+</div>
+
+<div class="skill-card">
+<i class="bi bi-code-slash"></i>
+<h3>C Programming</h3>
+<p>Developing efficient programs for embedded and robotics applications.</p>
+</div>
+
+<div class="skill-card">
+<i class="bi bi-lightning-charge"></i>
+<h3>Arduino Development</h3>
+<p>Building robotics and automation projects using Arduino platform.</p>
+</div>
+
+<div class="skill-card">
+<i class="bi bi-wifi"></i>
+<h3>IoT Development</h3>
+<p>Creating smart IoT systems using sensors and cloud integration.</p>
+</div>
+
+<div class="skill-card">
+<i class="bi bi-robot"></i>
+<h3>Robotics</h3>
+<p>Developing intelligent robots with sensors and control algorithms.</p>
+</div>
+
+<div class="skill-card">
+<i class="bi bi-tools"></i>
+<h3>Circuit Design</h3>
+<p>Designing and prototyping electronic circuits for embedded systems.</p>
+</div>
+
+</section>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* HAMBURGER MENU FUNCTION */
+
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
